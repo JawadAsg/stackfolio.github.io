@@ -14,7 +14,7 @@
       <h1>Support</h1>
       <p class="lede">Brauchst du Hilfe mit Stackfolio? Auf dieser Seite findest du Kontaktinformationen, Antworten auf häufige Fragen und Hinweise zum Melden von Problemen.</p>
       <div class="meta" aria-label="Supportinformationen">
-        <span class="pill">App-Version: 1.1</span>
+        <span class="pill">App-Version: 1.2</span>
         <span class="pill">Plattform: iOS</span>
         <span class="pill">Antwortzeit: meist 24-48 Stunden</span>
       </div>
@@ -46,13 +46,13 @@
       <p>Stackfolio ist eine iOS-App zum Verwalten physischer Edelmetallbestände. Du kannst Gold- und Silberkäufe erfassen, Gewichte und Kaufpreise verfolgen, aktuelle Marktwerte schätzen und deine Portfolio-Entwicklung beobachten.</p>
 
       <h3>Wo werden meine Portfolio-Daten gespeichert?</h3>
-      <p>Deine Holdings, Kaufdaten, Notizen, Einstellungen und Preisalarme werden lokal auf deinem Gerät gespeichert. Stackfolio erstellt kein Konto und synchronisiert deine Portfolio-Einträge nicht mit einem Stackfolio-Backend.</p>
+      <p>Bestände, Transaktionen und Preisalarme werden auf deinem Gerät gespeichert. Wenn iCloud verfügbar ist, können deine Apple-Geräte diese Daten über CloudKit abgleichen. Du brauchst kein eigenes Stackfolio-Konto. Die Anzeige des iCloud-Kontos bestätigt noch keinen abgeschlossenen Abgleich.</p>
 
       <h3>Welche Daten werden für Marktpreise verwendet?</h3>
       <p>Stackfolio ruft externe Marktdaten ab, um aktuelle Preise, historische Spot-Schätzungen, Währungsumrechnungen, Charts und Nachrichten bereitzustellen. Deine persönlichen Portfolio-Einträge werden dafür nicht an Stackfolio-Server übertragen.</p>
 
-      <h3>Wie funktionieren die Worker-backed Preise?</h3>
-      <p>Seit Version 1.1 lädt Stackfolio aktuelle Gold- und Silberpreise bevorzugt über die Stackfolio Metal Price API. Dieser Cloudflare-Worker stellt normalisierte EUR-Preise pro Gramm bereit und nutzt serverseitige Marktquellen. Falls diese Quelle nicht verfügbar ist, kann die App auf Gold-API.com oder, wenn du einen eigenen Schlüssel eingetragen hast, auf GoldAPI.io zurückfallen.</p>
+      <h3>Woher kommen die Kurse?</h3>
+      <p>Für Gold und Silber zeigt Stackfolio den letzten verfügbaren Euro-Kurs pro Gramm aus der Stackfolio Metal Price API. Neue Tageskurse und viertelstündliche Kursdaten werden getrennt erfasst. Den Zeitpunkt des letzten Kurses siehst du in der App. Händlerpreise können davon abweichen.</p>
 
       <h3>Wofür ist der GoldAPI.io API-Schlüssel?</h3>
       <p>Ein eigener GoldAPI.io API-Schlüssel ist optional. Normale Live-Preise und Insights funktionieren ohne persönlichen API-Schlüssel über Stackfolio Market Services. Der Schlüssel kann als Fallback für direkte Live-Preis-Anfragen verwendet werden.</p>
@@ -61,16 +61,16 @@
       <p>Beim Erfassen eines Kaufs kann Stackfolio eine historische Spotpreis-Schätzung für Gold oder Silber abrufen. Wenn für den gewählten Tag kein Marktpreis verfügbar ist, zum Beispiel an Wochenenden oder Feiertagen, kann die App den vorherigen verfügbaren Markttag verwenden. Diese Werte sind informativ und können von tatsächlichen Händlerpreisen, Aufgeldern, Spreads, Steuern und Gebühren abweichen.</p>
 
       <h3>Was zeigt die Marktübersicht?</h3>
-      <p>Die Marktübersicht zeigt Worker-backed Gold- oder Silberdaten in EUR pro Gramm für auswählbare Zeiträume wie 1M, 3M, 6M, YTD und 3Y. Die Kennzahlen und Einordnungen dienen nur der Orientierung.</p>
+      <p>Unter „Märkte“ kannst du die Kursentwicklung von Gold und Silber vergleichen. Tippe auf „Marktübersicht“, um weitere Zeiträume und Kennzahlen zu sehen.</p>
 
-      <h3>Was zeigt der Portfolio-Value-Chart?</h3>
-      <p>Der Portfolio-Value-Chart schätzt die historische Entwicklung deines Portfolio-Werts anhand deiner lokal gespeicherten Bestände und historischer Metallpreise. Deine Bestandsdaten bleiben dabei auf deinem Gerät; die App fragt nur die benötigten Marktpreise ab.</p>
+      <h3>Wie lese ich das Portfolio-Diagramm?</h3>
+      <p>Wähle die Anzeigewährung EUR. „Gesamtwert“ zeigt den Wert der jeweils gehaltenen Metalle. „Gewinn / Verlust“ zeigt das Ergebnis nach Gebühren in Euro oder die zeitgewichtete Rendite in Prozent. Beide beziehen sich auf den gewählten Zeitraum. Käufe und Verkäufe zum Marktpreis verändern die Rendite für sich genommen nicht. Über die Markierungen öffnest du die Transaktionen.</p>
 
       <h3>Warum können Preise oder Nachrichten manchmal nicht geladen werden?</h3>
       <p>Marktdaten hängen von deiner Internetverbindung und von externen Datenanbietern ab. Wenn ein Dienst vorübergehend nicht erreichbar ist, zeigt Stackfolio vorhandene lokale oder zwischengespeicherte Daten weiter an, soweit diese verfügbar sind.</p>
 
       <h3>Kann ich CSV- oder XLSX-Dateien importieren?</h3>
-      <p>Ja. Stackfolio kann CSV- und XLSX-Dateien lokal auf deinem Gerät einlesen, Spalten erkennen und passende Holdings für den Import vorbereiten. Die ausgewählten Dateien werden nicht an einen Stackfolio-Server hochgeladen.</p>
+      <p>Ja. Stackfolio kann CSV- und XLSX-Dateien lokal auf deinem Gerät einlesen, Spalten erkennen und passende Bestände für den Import vorbereiten. Die ausgewählten Dateien werden nicht an einen Stackfolio-Server hochgeladen.</p>
 
       <h3>Wie funktionieren Preisalarme?</h3>
       <p>Du kannst lokale Preisalarme für Gold, Silber oder den geschätzten Portfolio-Wert erstellen. Wenn du iOS-Benachrichtigungen erlaubst, kann Stackfolio lokale Benachrichtigungen anzeigen, sobald ein Alarm ausgelöst wird.</p>
@@ -79,7 +79,10 @@
       <p>Nein. Stackfolio enthält nach aktuellem Stand keine Werbung, keine Analytics-SDKs und kein Tracking im Sinne von Apples App Tracking Transparency.</p>
 
       <h3>Kann ich meine Daten exportieren oder synchronisieren?</h3>
-      <p>Eine Cloud-Synchronisierung und ein Export-Workflow sind nach aktuellem Stand nicht Teil der App. Lokal gespeicherte App-Daten können abhängig von deinen iOS-Einstellungen Bestandteil eines Geräte-Backups sein.</p>
+      <p>Öffne über das Zahnrad im Portfolio „Backup &amp; Export“. Eine JSON-Sicherung enthält Bestände, Transaktionen und Preisalarme. Vor der Wiederherstellung kannst du Änderungen prüfen. Wiederhergestellte Alarme sind zunächst deaktiviert. Für Tabellenprogramme kannst du CSV-Dateien exportieren.</p>
+
+      <h3>Wie erfasse ich mehrere Münzen und Teilverkäufe?</h3>
+      <p>Wähle beim Kauf das Gewicht einer Münze und gib die Stückzahl ein. Du kannst den Preis pro Stück oder den Gesamtpreis angeben. Öffne den Kauf unter „Bestände“ und tippe auf „Verkauf erfassen“, um einzelne Stücke zu verkaufen. Bei älteren Beständen ohne Stückzahl gibst du das Verkaufsgewicht an.</p>
     </section>
 
     <section class="section" id="bug-report">
@@ -108,7 +111,7 @@
         </div>
         <div>
           <dt>Version</dt>
-          <dd>1.1</dd>
+          <dd>1.2</dd>
         </div>
         <div>
           <dt>Plattform</dt>
